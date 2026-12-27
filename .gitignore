@@ -1,0 +1,10 @@
+# Wird mit xcodegen erzeugt
+*.xcodeproj/
+GymTracker/Info.plist
+GymTracker/GymTracker.entitlements
+
+# Xcode und macOS
+DerivedData/
+build/
+xcuserdata/
+.DS_Store
