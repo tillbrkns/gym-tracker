@@ -1,61 +1,61 @@
 # Gym-Tracker
 
-Persönlicher Gym-Tracker fürs iPhone: Ober- oder Unterkörper wählen, Übung antippen, Sätze eintragen. Geschrieben in SwiftUI, ab iOS 17, ohne fremde Bibliotheken.
+A personal gym tracker for iPhone: pick upper or lower body, tap an exercise, log your sets. Written in SwiftUI for iOS 17 and later, without third-party libraries.
 
-| Start | Übung | Verlauf | Erfolge |
+| Home | Exercise | History | Awards |
 |---|---|---|---|
-| ![Start](docs/bilder/01-start.jpg) | ![Übung](docs/bilder/04-uebung.jpg) | ![Verlauf](docs/bilder/06-verlauf.jpg) | ![Erfolge](docs/bilder/11-erfolge.jpg) |
+| ![Home](docs/images/01-home.jpg) | ![Exercise](docs/images/04-exercise.jpg) | ![History](docs/images/06-history.jpg) | ![Awards](docs/images/11-awards.jpg) |
 
-Alle Zahlen auf den Bildern sind Beispiele.
+All numbers in the screenshots are sample data.
 
-## Funktionen
+## Features
 
-- Sätze, Wiederholungen und Aufwärmsätze, dazu der Wert vom letzten Mal für jeden Satz
-- Bis zu 3 Gyms mit eigener Farbe, auf Wunsch am Standort erkannt
-- Gewichte an verschiedenen Maschinen werden für den Verlauf umgerechnet
-- Verlauf je Übung, Wochenrückblick, Bestwerte, Wochenserie und Auszeit
-- Apple Health: Puls, Ruhepuls, Schlaf, HRV, Ausdauer und Gewicht lesen, Trainings speichern
-- Fertiges Training wird in der Habits-App abgehakt, ohne Internet später nachgeholt
-- Speichert jeden Satz sofort auf dem iPhone, Backup als Datei
+- Sets, reps and warm-up sets, with last time's value shown for every set
+- Up to 3 gyms, each with its own color, optionally detected by location
+- Weights on different machines are converted, so your history stays comparable
+- History per exercise, weekly review, personal bests, weekly streak and time off
+- Apple Health: reads heart rate, resting heart rate, sleep, HRV, cardio fitness and body weight, saves workouts
+- Optional connection to a separate habits app: a finished workout is ticked automatically and retried later if you are offline
+- Every set is saved on the iPhone right away, with file backup
 
-Mehr dazu in [docs/design-und-funktionen.md](docs/design-und-funktionen.md).
+More details in [docs/features.md](docs/features.md).
 
-## Starten
+## Getting started
 
-Du brauchst Xcode und [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+You need Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
 brew install xcodegen
+cp Config/Local.example.xcconfig Config/Local.xcconfig
 xcodegen generate
 open GymTracker.xcodeproj
 ```
 
-- **Simulator:** iPhone auswählen und Play drücken. Mit dem Startargument `-beispiel` erscheinen Beispieldaten, mit `-leer` eine leere App. In beiden Fällen wird nichts gespeichert.
-- **iPhone:** iPhone als Ziel wählen und Play drücken. Bei einem anderen Apple-Account `DEVELOPMENT_TEAM` und die Bundle-ID in `project.yml` anpassen. Mit kostenlosem Account läuft die App 7 Tage, danach neu aufspielen und nicht löschen, dann bleiben die Trainings erhalten.
-- **Tests:** in Xcode mit `Cmd + U`.
+- **Simulator:** choose an iPhone and press Run. The launch argument `-sample` shows sample data, `-empty` shows an empty app. Nothing is saved in either case.
+- **iPhone:** enter your own bundle ID and team in `Config/Local.xcconfig`, run `xcodegen generate` again, choose your iPhone and press Run. With a free Apple account the app expires after 7 days. Install it again without deleting it and your workouts are kept.
+- **Tests:** press `Cmd + U` in Xcode.
 
-## Habits verbinden
+## Privacy
 
-Die Zugangsdaten gehören in `GymTracker/Dienste/HabitsZugang.swift`. Im Repo sind die Felder absichtlich leer. Damit ausgefüllte Werte nicht versehentlich mitkommen, vor dem Ausfüllen einmal ausführen:
+Workouts, location and heart rate are stored on the iPhone. There is no account, no analytics and no tracking. The app only goes online if you set up the habits connection. It then sends the date of a finished workout and your access key to your own backend, nothing else.
 
-```sh
-git update-index --skip-worktree GymTracker/Dienste/HabitsZugang.swift
-```
+`Config/Local.xcconfig` is ignored by git. Keep personal values and keys there and nowhere else. Built apps contain these values, so do not share a build that has them filled in.
 
-## Aufbau
+## Project structure
 
-| Ordner | Inhalt |
+| Folder | Contents |
 |---|---|
-| `GymTracker/Kern` | Daten, Trainingsablauf und Rechenlogik, ohne Oberfläche |
-| `GymTracker/Dienste` | Speichern, Apple Health, Standort, Habits |
-| `GymTracker/Oberflaeche` | Alle Seiten |
-| `GymTracker/Assets.xcassets` | Icon, Figur und Muskelbilder |
-| `Geteilt` | Farbwelten und Schrift |
-| `KernTests` | Tests der Rechenlogik |
-| `docs` | Beschreibung, Bilder und frühere Entwürfe |
+| `GymTracker/Core` | Data, workout flow and calculations, without any UI |
+| `GymTracker/Services` | Storage, Apple Health, location, habits connection |
+| `GymTracker/Views` | All screens |
+| `GymTracker/Assets.xcassets` | Icon, figure and muscle images |
+| `Shared` | Color themes and font |
+| `Config` | Bundle ID, team and optional keys |
+| `CoreTests` | Tests for the calculations |
+| `docs` | Feature description and screenshots |
 
-`GymTrackerAnsicht` enthält die ganze App als eine Ansicht. So lässt sie sich später in eine andere App einbauen.
+`GymTrackerView` contains the whole app as a single view, so it can be embedded in another app.
 
-## Lizenzen
+## Credits
 
-Schrift Familjen Grotesk: SIL Open Font License, siehe `Geteilt/Schriften/OFL.txt`. Körperdaten der Bilder: MakeHuman, CC0.
+Font: Familjen Grotesk, SIL Open Font License, see `Shared/Fonts/OFL.txt`. The body model behind the images was made with MakeHuman (CC0).

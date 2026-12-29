@@ -1,0 +1,9 @@
+// Copy this file to Config/Local.xcconfig and fill in your own values.
+// Never commit Local.xcconfig.
+APP_BUNDLE_ID = com.yourname.gymtracker
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Optional: connection to the Habits app. Host only, without https://
+HABITS_HOST =
+HABITS_ANON_KEY =
+HABITS_SECRET =

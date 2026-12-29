@@ -1,5 +1,5 @@
 import SwiftUI
 
 @main struct GymTrackerApp: App {
-    var body: some Scene { WindowGroup { GymTrackerAnsicht() } }
+    var body: some Scene { WindowGroup { GymTrackerView() } }
 }

@@ -1,0 +1,8 @@
+// Defaults, safe to publish. Override them in Local.xcconfig, which git ignores.
+APP_BUNDLE_ID = com.example.gymtracker
+DEVELOPMENT_TEAM =
+HABITS_HOST =
+HABITS_ANON_KEY =
+HABITS_SECRET =
+
+#include? "Local.xcconfig"
